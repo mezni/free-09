@@ -1,0 +1,27 @@
+
+{
+  "mcpServers": {
+    "agentPlatform": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        ".",
+        "python",
+        "-m",
+        "agent_platform.mcp_gateway.server"
+      ],
+      "env": {
+        "PYTHONPATH": "backend/src",
+        "PLATFORM_API_URL": "http://127.0.0.1:8000",
+        "MCP_REQUESTED_BY": "vscode-local-user"
+      },
+      "tools": [
+        "list_agents",
+        "run_agent"
+      ]
+    }
+  }
+}
+
