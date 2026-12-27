@@ -1,0 +1,17 @@
+{
+	"mcpServers": {
+		"enterprise-agents": {
+			"type": "stdio",
+			"command": "/home/dali/WORK/agent-platform/.venv/bin/python",
+			"args": [
+				"/home/dali/WORK/agent-platform/apps/mcp-gateway/mcp_server.py"
+			],
+			"tools": [
+				"*"
+			],
+			"env": {
+				"PLATFORM_API": "http://127.0.0.1:8000"
+			}
+		}
+	}
+}
