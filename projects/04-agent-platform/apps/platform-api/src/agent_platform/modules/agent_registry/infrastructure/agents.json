@@ -1,0 +1,13 @@
+{
+  "agents": [
+    {
+      "name": "code-review-agent",
+      "version": "1.0.0",
+      "enabled": true,
+      "entrypoint": "agents/code-review-agent/review.py",
+      "capabilities": ["code-review"],
+      "permissions": ["source.read"],
+      "timeoutSeconds": 15
+    }
+  ]
+}

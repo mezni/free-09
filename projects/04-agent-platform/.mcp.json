@@ -1,0 +1,22 @@
+{
+	"mcpServers": {
+		"enterprise-agent-platform": {
+			"type": "stdio",
+			"command": "uv",
+			"args": [
+				"run",
+				"--package",
+				"mcp-gateway",
+				"python",
+				"-m",
+				"mcp_gateway.main"
+			],
+			"tools": [
+				"*"
+			],
+			"env": {
+				"PLATFORM_API": "http://127.0.0.1:8000"
+			}
+		}
+	}
+}
