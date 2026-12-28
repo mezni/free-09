@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "agent-harness-mcp": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp",
+      "headers": {
+        "X-Agent-Role": "developer",
+        "X-Tenant-Id": "team-app"
+      }
+    }
+  }
+}
+
