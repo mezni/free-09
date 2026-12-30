@@ -1,0 +1,13 @@
+{
+  "users": {
+    "alice.dev": {"team": "app-team", "role": "developer"},
+    "bob.architect": {"team": "app-team", "role": "approver"},
+    "carol.bi": {"team": "bi-team", "role": "developer"},
+    "root.admin": {"team": "platform", "role": "admin"}
+  },
+  "teams": {
+    "app-team": {"repos": ["insurance-contracts"], "agents": ["dev-agent", "review-agent"], "knowledge": ["common", "app"]},
+    "bi-team": {"repos": ["insurance-reporting"], "agents": ["review-agent"], "knowledge": ["common", "bi"]},
+    "platform": {"repos": [], "agents": [], "knowledge": []}
+  }
+}

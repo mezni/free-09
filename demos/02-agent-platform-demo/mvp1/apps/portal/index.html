@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Platform : traces</title>
+<style>
+:root{color-scheme:light dark}body{font:14px system-ui;margin:16px}
+button,select,input{font:inherit;padding:6px;margin:2px}main{display:flex;gap:16px;flex-wrap:wrap}
+#runs{width:240px}#runs button{display:block;width:100%;text-align:left}#trace{flex:1;min-width:300px}
+.e{border-left:5px solid #2a9d55;padding:6px 10px;margin:6px 0}.denied{border-color:#d33}
+.waiting,.warning{border-color:#e90}pre{white-space:pre-wrap;word-break:break-all;margin:4px 0;opacity:.8}
+</style>
+<h2>Traces d'exécution (démo, identités de test)</h2>
+<div>Utilisateur <select id="user"></select>
+<input id="req" size="40" value="Ajouter le renouvellement automatique">
+<select id="repo"><option>insurance-contracts</option><option>insurance-reporting</option></select>
+<button id="go">Demander</button></div>
+<div><button id="mutate">Modifier le patch</button><button id="ok">Approuver</button>
+<button id="old">Approuver l'ancien digest</button><button id="verify">Vérifier l'audit</button> <b id="msg"></b></div>
+<main><div id="runs"></div><div id="trace"></div></main>
+<script>
+const $=id=>document.getElementById(id);let tokens,es,events=[],sel,first={};
+const el=(tag,text,cls)=>{const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x};
+function render(){
+  const refs=[...new Set(events.map(e=>e.ref))].reverse();
+  $("runs").replaceChildren(...refs.map(r=>{const b=el("button",(r===sel?"▶ ":"")+r);b.onclick=()=>{sel=r;render()};return b}));
+  $("trace").replaceChildren(...events.filter(e=>e.ref===sel).map(e=>{
+    const d=el("div","","e "+e.status);
+    d.append(el("b",`${e.seq}. ${e.step}`),el("span",` · ${e.actor} · ${new Date(e.at).toLocaleTimeString()}`),
+      el("pre",Object.entries(e.details).map(([k,v])=>`${k}: ${v}`).join("\n")));return d}));
+}
+function connect(){
+  es?.close();events=[];sel=null;render();
+  es=new EventSource("/stream?token_="+encodeURIComponent(tokens[$("user").value]));
+  es.onopen=()=>{events=[];};
+  es.onmessage=m=>{const e=JSON.parse(m.data);events.push(e);sel??=e.ref;
+    if(e.details.digest)first[e.ref]??=e.details.digest;render()};
+}
+async function call(path,body,method="POST"){
+  const r=await fetch(path,{method,headers:{"x-token":tokens[$("user").value],"content-type":"application/json"},body:body&&JSON.stringify(body)});
+  const j=await r.json();$("msg").textContent=r.ok?"OK":`${r.status} : ${j.detail}`;return r.ok?j:null;
+}
+$("go").onclick=async()=>{const j=await call("/executions",{repo:$("repo").value,request:$("req").value});if(j){sel=j.id;render()}};
+$("mutate").onclick=()=>call(`/executions/${sel}/mutate-patch`);
+$("ok").onclick=async()=>{const r=await call(`/executions/${sel}`,null,"GET");if(r)call(`/executions/${sel}/approve`,{digest:r.digest})};
+$("old").onclick=()=>call(`/executions/${sel}/approve`,{digest:first[sel]||""});
+$("verify").onclick=async()=>{const j=await call("/audit/verify",null,"GET");if(j)$("msg").textContent=j.valid?`Chaîne valide, ${j.events} événements`:`Altération à l'événement ${j.broken_at}`};
+fetch("/demo/tokens").then(r=>r.json()).then(t=>{tokens=t;$("user").append(...Object.keys(t).map(u=>el("option",u)));$("user").onchange=connect;connect()});
+</script></html>
