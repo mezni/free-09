@@ -1,0 +1,13 @@
+id: agent-bi
+team: bi
+role: analyst
+mode: read_only
+allowed_tools:
+  - bi_query
+sql_constraints:
+  require_limit: true
+  max_limit: 500
+  deny_statements: [DROP, DELETE, UPDATE, INSERT, ALTER, TRUNCATE]
+pii_masking: true
+hitl_required_for:
+  - cross_schema_query

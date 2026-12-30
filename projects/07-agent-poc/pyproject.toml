@@ -1,0 +1,32 @@
+[project]
+name = "agent-harness-workspace"
+version = "0.1.0"
+description = "Workspace root for Agent Harness POC (control-plane, mcp-gateway, worker)"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "ruff>=0.8.0",
+  "pytest>=8.3.0",
+  "httpx>=0.27.0",
+]
+
+[tool.uv.workspace]
+members = [
+  "apps/control-plane",
+  "apps/mcp-gateway",
+  "worker",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["apps", "worker", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

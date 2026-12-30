@@ -1,0 +1,11 @@
+id: agent-dev
+team: app
+role: developer
+mode: pr_only
+allowed_tools:
+  - git_pr
+denied_actions:
+  - git_push_main
+  - read_secrets
+hitl_required_for:
+  - merge_pr

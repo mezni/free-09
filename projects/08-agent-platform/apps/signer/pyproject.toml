@@ -1,0 +1,13 @@
+[project]
+name = "agent-platform-signer"
+version = "0.1.0"
+description = "Audit checkpoint signer for Agent Platform"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

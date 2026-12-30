@@ -1,0 +1,11 @@
+{
+	"mcpServers": {
+		"agent-harness-gateway": {
+			"type": "http",
+			"url": "http://localhost:8080/mcp",
+			"tools": [
+				"*"
+			]
+		}
+	}
+}
