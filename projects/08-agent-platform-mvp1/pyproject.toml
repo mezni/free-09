@@ -1,0 +1,46 @@
+[project]
+name = "agent-platform"
+version = "0.1.0"
+description = "Enterprise Agent Platform development workspace"
+requires-python = ">=3.12"
+dependencies = [
+    "agent-platform-backend",
+    "pydantic>=2.14.0",
+    "pyyaml>=6.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "httpx>=0.28.0",
+    "ruff>=0.11.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "backend",
+    "environments/clients/insurance-demo/repositories/insurance-contracts",
+]
+
+[tool.uv.sources]
+agent-platform-backend = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+    "backend/tests",
+]
+pythonpath = [
+    "backend/src",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

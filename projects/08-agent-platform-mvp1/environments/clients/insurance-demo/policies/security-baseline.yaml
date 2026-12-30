@@ -1,0 +1,45 @@
+
+version: "1.0"
+
+tenant:
+  id: insurance-demo
+  isolation: logical
+
+identity:
+  provider: local-simulation
+  trust_client_supplied_team_id: false
+  resolve_team_membership_server_side: true
+
+authorization:
+  default_effect: deny
+  verify_at_api_boundary: true
+  verify_at_connector_boundary: true
+
+secrets:
+  source: environment
+  commit_secrets: false
+  expose_database_password_to_agents: false
+
+database:
+  engine: postgresql
+  default_access: deny
+  agent_access: read_only
+  approved_views_only: true
+  direct_table_access: false
+
+git:
+  default_access: read_only
+  force_push: false
+  protected_branch_write: false
+  direct_default_branch_write: false
+
+execution:
+  production_access: false
+  unrestricted_network_egress: false
+  require_audit: true
+
+data:
+  default_classification: confidential
+  inspect_sensitive_data: true
+  use_synthetic_data_only: true
+

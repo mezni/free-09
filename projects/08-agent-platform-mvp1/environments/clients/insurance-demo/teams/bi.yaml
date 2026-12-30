@@ -1,0 +1,24 @@
+apiVersion: platform.example.com/v1
+kind: Team
+
+metadata:
+  id: bi
+  name: Business Intelligence
+  description: BI and data analysis team for the insurance demo.
+
+spec:
+  tenantId: insurance-demo
+
+  capabilities:
+    - data-analysis
+    - sql-development
+    - business-metrics
+    - data-quality
+
+  repositories:
+    - insurance-bi
+
+  permissions:
+    - repository:read
+    - database:read
+    - artifact:create

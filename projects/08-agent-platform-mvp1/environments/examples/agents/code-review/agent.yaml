@@ -1,0 +1,43 @@
+schema_version: "1.0"
+
+name: Code Review Agent
+slug: code-review
+description: >
+  Reviews application code for correctness, maintainability,
+  security issues, and coding standards.
+
+version: "1.0.0"
+owner_team: application-engineering
+
+capabilities:
+  - code_analysis
+  - code_review
+
+tools:
+  - name: read_repository
+    description: Read files from an authorized repository.
+    permissions:
+      - read
+
+  - name: publish_review
+    description: Publish review findings as an execution artifact.
+    permissions:
+      - write
+    requires_approval: false
+
+hooks:
+  - event: before_execution
+    handler: hooks.before_execution
+
+  - event: after_execution
+    handler: hooks.after_execution
+
+execution:
+  timeout_seconds: 600
+  max_retries: 1
+  requires_human_approval: false
+
+security:
+  network_access: false
+  allowed_domains: []
+  allow_sensitive_data: false

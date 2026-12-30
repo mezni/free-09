@@ -1,0 +1,101 @@
+
+version: "1.0"
+
+tenant:
+  id: insurance-demo
+
+integrations:
+  - id: github-insurance-contracts
+    type: git
+    provider: local-git
+    status: enabled
+    team_id: app
+    repository:
+      name: insurance-contracts
+      path: repositories/insurance-contracts
+      remote_path: git/insurance-contracts.git
+      default_branch: main
+    permissions:
+      read: true
+      write: false
+    allowed_resources:
+      - "src/**"
+      - "tests/**"
+      - "README.md"
+      - "pyproject.toml"
+      - "docs/**"
+      - "alembic/**"
+
+  - id: github-insurance-bi
+    type: git
+    provider: local-git
+    status: enabled
+    team_id: bi
+    repository:
+      name: insurance-bi
+      path: repositories/insurance-bi
+      remote_path: git/insurance-bi.git
+      default_branch: main
+    permissions:
+      read: true
+      write: false
+    allowed_resources:
+      - "*.md"
+      - "sql/**"
+      - "models/**"
+      - "reports/**"
+
+  - id: insurance-postgresql
+    type: database
+    provider: postgresql
+    status: enabled
+    team_id: bi
+    connection:
+      host: localhost
+      port: 5432
+      database_env: POSTGRES_DB
+      username_env: POSTGRES_USER
+      password_env: POSTGRES_PASSWORD
+      schema: bi
+    permissions:
+      read: true
+      write: false
+    allowed_resources:
+      - "bi.v_contract_portfolio"
+      - "bi.v_monthly_premium"
+      - "bi.v_claims_by_product"
+      - "bi.v_business_kpis"
+
+  - id: insurance-documentation
+    type: knowledge-source
+    provider: filesystem
+    status: enabled
+    team_id: app
+    source:
+      path: documentation
+      format: markdown
+    permissions:
+      read: true
+      write: false
+    allowed_resources:
+      - "business-glossary.md"
+      - "insurance-domain.md"
+      - "development-standards.md"
+
+  - id: insurance-bi-documentation
+    type: knowledge-source
+    provider: filesystem
+    status: enabled
+    team_id: bi
+    source:
+      path: repositories/insurance-bi
+      format: markdown
+    permissions:
+      read: true
+      write: false
+    allowed_resources:
+      - "README.md"
+      - "data-dictionary.md"
+      - "data-model.md"
+      - "business-metrics.md"
+

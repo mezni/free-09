@@ -1,0 +1,24 @@
+apiVersion: platform.example.com/v1
+kind: Team
+
+metadata:
+  id: app
+  name: Application Engineering
+  description: Application engineering team for the insurance demo.
+
+spec:
+  tenantId: insurance-demo
+
+  capabilities:
+    - software-development
+    - code-analysis
+    - testing
+    - documentation
+
+  repositories:
+    - insurance-contracts
+
+  permissions:
+    - repository:read
+    - repository:write
+    - artifact:create

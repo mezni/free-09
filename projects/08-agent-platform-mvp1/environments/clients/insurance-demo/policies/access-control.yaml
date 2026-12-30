@@ -1,0 +1,82 @@
+
+version: "1.0"
+
+tenant_id: insurance-demo
+
+authorization:
+  default_effect: deny
+  enforce_server_side: true
+
+teams:
+  app:
+    description: Application engineering team
+    resources:
+      - id: repository.insurance-contracts
+        actions:
+          - read
+      - id: documentation.development-standards
+        actions:
+          - read
+      - id: documentation.insurance-domain
+        actions:
+          - read
+      - id: documentation.business-glossary
+        actions:
+          - read
+
+  bi:
+    description: Business intelligence team
+    resources:
+      - id: repository.insurance-bi
+        actions:
+          - read
+      - id: database.bi
+        actions:
+          - read
+      - id: documentation.insurance-bi
+        actions:
+          - read
+
+database:
+  id: insurance-postgresql
+  default_effect: deny
+
+  roles:
+    - id: insurance_bi_reader
+      team_id: bi
+      permissions:
+        connect: true
+        schema_usage:
+          - bi
+        select_views:
+          - bi.v_contract_portfolio
+          - bi.v_monthly_premium
+          - bi.v_claims_by_product
+          - bi.v_business_kpis
+        select_tables: []
+        insert: false
+        update: false
+        delete: false
+        truncate: false
+        create: false
+        alter: false
+
+    - id: insurance_app
+      team_id: app
+      permissions:
+        connect: false
+        schema_usage: []
+        select_views: []
+        select_tables: []
+        insert: false
+        update: false
+        delete: false
+
+sensitive_operations:
+  require_approval: true
+  operations:
+    - publish_artifact
+    - modify_security_policy
+    - modify_database_permissions
+    - write_to_client_repository
+

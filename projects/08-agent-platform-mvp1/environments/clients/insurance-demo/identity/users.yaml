@@ -1,0 +1,36 @@
+apiVersion: platform.example.com/v1
+kind: IdentityUsers
+
+metadata:
+  tenantId: insurance-demo
+
+users:
+  - id: user-app-alice
+    subject: local|alice
+    email: alice@insurance-demo.local
+    displayName: Alice Martin
+    enabled: true
+
+  - id: user-app-bob
+    subject: local|bob
+    email: bob@insurance-demo.local
+    displayName: Bob Laurent
+    enabled: true
+
+  - id: user-bi-charlie
+    subject: local|charlie
+    email: charlie@insurance-demo.local
+    displayName: Charlie Bernard
+    enabled: true
+
+  - id: user-admin-diana
+    subject: local|diana
+    email: diana@insurance-demo.local
+    displayName: Diana Moreau
+    enabled: true
+
+  - id: user-disabled-erin
+    subject: local|erin
+    email: erin@insurance-demo.local
+    displayName: Erin Thomas
+    enabled: false

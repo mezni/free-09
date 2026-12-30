@@ -1,0 +1,55 @@
+apiVersion: platform.example.com/v1
+kind: IdentityRoles
+
+metadata:
+  tenantId: insurance-demo
+
+roles:
+  - id: team-developer
+    displayName: Developer
+    description: Application development team member.
+    permissions:
+      - repository:read
+      - repository:write
+      - artifact:create
+      - agent:read
+      - agent:register
+      - agent:version:create
+      - execution:create
+      - execution:read
+
+  - id: team-bi-analyst
+    displayName: BI Analyst
+    description: Business intelligence team member.
+    permissions:
+      - repository:read
+      - database:read
+      - artifact:create
+      - agent:read
+      - execution:create
+      - execution:read
+
+  - id: team-lead
+    displayName: Team Lead
+    description: Team coordination and oversight.
+    permissions:
+      - repository:read
+      - execution:read
+      - artifact:read
+      - agent:read
+      - agent:status:change
+
+  - id: platform-admin
+    displayName: Platform Administrator
+    description: Local demo platform administrator.
+    permissions:
+      - identity:read
+      - team:read
+      - environment:read
+      - agent:read
+      - agent:register
+      - agent:version:create
+      - agent:status:change
+      - agent:archive
+      - execution:create
+      - execution:read

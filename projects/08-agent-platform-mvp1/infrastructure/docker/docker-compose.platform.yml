@@ -1,0 +1,39 @@
+name: agent-platform
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: agent-platform-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${PLATFORM_POSTGRES_DB:-agent_platform}
+      POSTGRES_USER: ${PLATFORM_POSTGRES_USER:-agent_platform}
+      POSTGRES_PASSWORD: ${PLATFORM_POSTGRES_PASSWORD:?PLATFORM_POSTGRES_PASSWORD must be set}
+
+    ports:
+      - "${PLATFORM_POSTGRES_PORT:-5434}:5432"
+
+    volumes:
+      - agent_platform_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+    networks:
+      - agent-platform
+
+volumes:
+  agent_platform_postgres_data:
+    name: agent-platform-postgres-data
+
+networks:
+  agent-platform:
+    name: agent-platform-network
+    driver: bridge
