@@ -1,1 +1,0 @@
-"""Agent manifest registry module."""

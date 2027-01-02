@@ -1,1 +1,0 @@
-import {api} from "../../lib/api-client"; import type {Approval} from "../../types"; export const approvalsApi={list:()=>api.get<Approval[]>("/approvals"),approve:(id:number)=>api.post<void>(`/approvals/${id}/approve`),reject:(id:number)=>api.post<void>(`/approvals/${id}/reject`)};

@@ -1,1 +1,0 @@
-import {api} from "../../lib/api-client"; import type {Agent} from "../../types"; export const agentsApi={list:()=>api.get<Agent[]>("/agents"),get:(id:number)=>api.get<Agent>(`/agents/${id}`),create:(data:Partial<Agent>)=>api.post<Agent>("/agents",data)};
