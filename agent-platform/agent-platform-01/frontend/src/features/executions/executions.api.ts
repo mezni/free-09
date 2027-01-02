@@ -1,0 +1,1 @@
+import {api} from "../../lib/api-client"; import type {Execution} from "../../types"; export const executionsApi={list:()=>api.get<Execution[]>("/executions"),get:(id:number)=>api.get<Execution>(`/executions/${id}`),create:(data:{agent_id:number;prompt:string;repository_id?:number})=>api.post<Execution>("/executions",data)};

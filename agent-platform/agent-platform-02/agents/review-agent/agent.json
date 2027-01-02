@@ -1,0 +1,15 @@
+{
+  "id": "review-agent",
+  "name": "Code Review Agent",
+  "description": "Reviews code for quality, security, and maintainability.",
+  "version": "1.0.0",
+  "status": "published",
+  "runtime": "python",
+  "entrypoint": "agents.review_agent:ReviewAgent",
+  "owner": "app-team",
+  "capabilities": ["code_review", "security_analysis", "quality_analysis"],
+  "repositories": ["insurance-contracts", "insurance-reporting"],
+  "knowledge": ["common"],
+  "tags": ["review", "security"],
+  "settings": {"timeout_seconds": 300, "max_retries": 1}
+}

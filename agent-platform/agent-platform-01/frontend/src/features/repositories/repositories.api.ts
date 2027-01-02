@@ -1,0 +1,1 @@
+import {api} from "../../lib/api-client"; import type {Repository} from "../../types"; export const repositoriesApi={list:()=>api.get<Repository[]>("/repositories"),create:(data:{name:string;path:string;default_branch:string})=>api.post<Repository>("/repositories",data)};

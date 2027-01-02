@@ -1,0 +1,15 @@
+{
+  "id": "dev-agent",
+  "name": "Development Agent",
+  "description": "Assists developers with implementation tasks, code explanation, and refactoring.",
+  "version": "1.0.0",
+  "status": "published",
+  "runtime": "python",
+  "entrypoint": "agents.dev_agent:DevAgent",
+  "owner": "app-team",
+  "capabilities": ["code_generation", "code_explanation", "code_refactoring"],
+  "repositories": ["insurance-contracts"],
+  "knowledge": ["common", "app"],
+  "tags": ["development", "coding"],
+  "settings": {"timeout_seconds": 300, "max_retries": 1}
+}

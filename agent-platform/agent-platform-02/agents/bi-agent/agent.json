@@ -1,0 +1,15 @@
+{
+  "id": "bi-agent",
+  "name": "BI Assistant",
+  "description": "Helps business intelligence teams explore data and understand reporting assets.",
+  "version": "1.0.0",
+  "status": "published",
+  "runtime": "python",
+  "entrypoint": "agents.bi_agent:BiAgent",
+  "owner": "bi-team",
+  "capabilities": ["data_discovery", "sql_assistance", "kpi_explanation"],
+  "repositories": ["insurance-reporting"],
+  "knowledge": ["common", "bi"],
+  "tags": ["bi", "data"],
+  "settings": {"timeout_seconds": 300, "max_retries": 1}
+}

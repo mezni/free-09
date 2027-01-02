@@ -1,0 +1,34 @@
+{
+  "id": "bi",
+  "name": "Business Intelligence Knowledge",
+  "description": "Data models, data dictionaries, KPI definitions and reporting documentation.",
+  "version": "1.0.0",
+  "status": "active",
+  "visibility": "team_scoped",
+  "sources": [
+    {
+      "id": "data-models",
+      "type": "filesystem",
+      "path": "documents/data-models"
+    },
+    {
+      "id": "kpi-definitions",
+      "type": "filesystem",
+      "path": "documents/kpis"
+    },
+    {
+      "id": "report-documentation",
+      "type": "filesystem",
+      "path": "documents/reports"
+    }
+  ],
+  "settings": {
+    "supported_formats": [
+      "md",
+      "txt",
+      "pdf"
+    ],
+    "chunk_size": 1000,
+    "chunk_overlap": 150
+  }
+}
